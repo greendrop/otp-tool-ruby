@@ -20,6 +20,8 @@ module OtpTool
         OTP_URI
             An otpauth URI that contains a `secret` parameter, such as:
             otpauth://totp/Example:alice@example.com?secret=BASE32SECRET&issuer=Example
+            Always quote it, or the shell will split it at `&`:
+            ruby otp_tool.rb code 'otpauth://totp/...?secret=BASE32SECRET&issuer=Example'
     USAGE
 
     def self.run(argv)

@@ -33,10 +33,12 @@ bundle exec rspec
 ### 基本形式
 
 ```bash
-ruby otp_tool.rb [code|qr] OTP_URI
+ruby otp_tool.rb [code|qr] 'OTP_URI'
 ```
 
 `OTP_URI` は、`secret` パラメータを含む otpauth URI です。
+
+URI は必ず引用符で囲んでください。囲まないと、シェルが `&` をコマンドの区切りと解釈し、`secret` がツールに渡らないことがあります。
 
 例:
 
