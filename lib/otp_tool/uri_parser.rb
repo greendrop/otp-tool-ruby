@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'uri'
-require 'cgi'
 
 module OtpTool
   class UriParser
@@ -11,8 +10,8 @@ module OtpTool
 
     def secret
       uri = URI.parse(@uri_str)
-      params = CGI.parse(uri.query || '')
-      secret = params['secret']&.first
+      params = URI.decode_www_form(uri.query || '')
+      secret = params.assoc('secret')&.last
       if secret.nil? || secret.empty?
         raise "The URI does not contain a 'secret' parameter.\n" \
               'Make sure the URI is quoted so that the shell does not split it at `&`.'
