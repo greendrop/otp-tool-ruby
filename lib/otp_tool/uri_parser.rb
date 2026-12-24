@@ -13,7 +13,10 @@ module OtpTool
       uri = URI.parse(@uri_str)
       params = CGI.parse(uri.query || '')
       secret = params['secret']&.first
-      raise "The URI does not contain a 'secret' parameter." if secret.nil? || secret.empty?
+      if secret.nil? || secret.empty?
+        raise "The URI does not contain a 'secret' parameter.\n" \
+              'Make sure the URI is quoted so that the shell does not split it at `&`.'
+      end
 
       secret
     rescue URI::InvalidURIError

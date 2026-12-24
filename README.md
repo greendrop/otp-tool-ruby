@@ -1,5 +1,7 @@
 # otp-tool-ruby
 
+[日本語](README.ja.md)
+
 A simple CLI tool for OTP (TOTP) written in Ruby.
 
 - `code` command: Shows the current TOTP code and automatically refreshes it in sync with 30-second intervals
@@ -33,10 +35,12 @@ bundle exec rspec
 ### Basic usage
 
 ```bash
-ruby otp_tool.rb [code|qr] OTP_URI
+ruby otp_tool.rb [code|qr] 'OTP_URI'
 ```
 
 `OTP_URI` is an otpauth URI that contains a `secret` parameter.
+
+Always quote the URI. Otherwise the shell treats `&` as a command separator, and `secret` may not reach the tool.
 
 Example:
 
